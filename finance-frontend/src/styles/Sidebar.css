@@ -1,0 +1,377 @@
+/* ==========================================
+   Sidebar Styles
+   Intelligent Financial Planning System
+   ========================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    background: #0f172a;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+    z-index: 1000;
+    overflow-x: hidden;
+    border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Subtle top accent stripe */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #4f46e5, #818cf8, #a5b4fc);
+    z-index: 2;
+}
+
+.sidebar.collapsed { width: 70px; }
+
+/* --- Sidebar Header --- */
+.sidebar-header {
+    padding: 22px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    flex-shrink: 0;
+}
+
+.sidebar-header.collapsed {
+    padding: 22px 0;
+    justify-content: center;
+}
+
+/* --- Brand Logo --- */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+}
+
+.sidebar-logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(79,70,229,0.45);
+}
+
+.sidebar-brand-text { overflow: hidden; }
+
+.sidebar-brand-name {
+    color: #f1f5f9;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+}
+
+.sidebar-brand-tagline {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.67rem;
+    white-space: nowrap;
+    margin-top: 1px;
+}
+
+/* --- Toggle Button --- */
+.sidebar-toggle {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.35);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.sidebar-toggle:hover {
+    color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.07);
+}
+
+/* --- User Profile --- */
+.sidebar-user {
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.02);
+}
+
+.sidebar-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(79,70,229,0.5), rgba(124,58,237,0.4));
+    border: 1.5px solid rgba(79,70,229,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #c7d2fe;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.sidebar-user-info { overflow: hidden; flex: 1; }
+
+.sidebar-user-name {
+    color: #e2e8f0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+}
+
+.sidebar-user-email {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.67rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+}
+
+/* --- Navigation --- */
+.sidebar-nav {
+    flex: 1;
+    padding: 12px 0 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 3px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius-full);
+}
+
+/* --- Nav Section Label --- */
+.sidebar-section-label {
+    color: rgba(255,255,255,0.2);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 16px 20px 6px;
+    white-space: nowrap;
+}
+
+/* --- Nav Link --- */
+.sidebar-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 14px 9px 18px;
+    margin: 1px 10px 1px 0;
+    border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 0.845rem;
+    font-weight: 500;
+    transition: all 0.18s cubic-bezier(0.4,0,0.2,1);
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+
+.sidebar-nav-link:hover {
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.06);
+}
+
+.sidebar-nav-link.active {
+    color: #c7d2fe;
+    background: rgba(79,70,229,0.2);
+    font-weight: 600;
+}
+
+.sidebar-nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18%;
+    height: 64%;
+    width: 3px;
+    background: linear-gradient(180deg, #818cf8, #4f46e5);
+    border-radius: 0 3px 3px 0;
+}
+
+.sidebar.collapsed .sidebar-nav-link {
+    justify-content: center;
+    padding: 12px 0;
+    margin-right: 0;
+    border-radius: 0;
+}
+
+.sidebar.collapsed .sidebar-nav-link.active::before { display: none; }
+
+/* --- Nav Icon --- */
+.sidebar-nav-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+}
+
+.sidebar-nav-link.active .sidebar-nav-icon,
+.sidebar-nav-link:hover .sidebar-nav-icon {
+    opacity: 1;
+}
+
+/* --- Nav Label --- */
+.sidebar-nav-label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.845rem;
+}
+
+/* --- Nav Badge --- */
+.sidebar-nav-badge {
+    background: rgba(79,70,229,0.5);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+/* --- Sidebar Footer --- */
+.sidebar-footer {
+    padding: 10px 12px 14px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+}
+
+/* --- Logout Button --- */
+.sidebar-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-lg);
+    color: rgba(255,255,255,0.35);
+    font-family: var(--font-family);
+    font-size: 0.845rem;
+    font-weight: 500;
+    transition: var(--transition);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar-logout-btn:hover {
+    color: #fca5a5;
+    background: rgba(239,68,68,0.1);
+}
+
+.sidebar.collapsed .sidebar-logout-btn {
+    justify-content: center;
+    padding: 11px 0;
+}
+
+/* --- Tooltip (collapsed) --- */
+.sidebar-tooltip {
+    position: absolute;
+    left: 78px;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 1001;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-nav-link:hover .sidebar-tooltip,
+.sidebar-logout-btn:hover .sidebar-tooltip { opacity: 1; }
+
+/* --- Mobile Overlay --- */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+}
+
+/* --- Divider --- */
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 6px 18px;
+}
+
+/* --- Version Badge --- */
+.sidebar-version {
+    text-align: center;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.15);
+    padding: 4px 0 2px;
+}
+
+/* --- Animations --- */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.sidebar-nav-label,
+.sidebar-brand-text,
+.sidebar-user-info { animation: slideIn 0.2s ease; }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), width 0.3s ease;
+    }
+    .sidebar.mobile-open { transform: translateX(0); }
+    .sidebar-overlay { display: block; }
+    .main-content { margin-left: 0 !important; }
+}
+
+@media (max-width: 1024px) {
+    .sidebar { width: 220px; }
+    :root { --sidebar-width: 220px; }
+}
